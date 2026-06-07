@@ -1,1 +1,4 @@
-# No external dependencies required.
+# Core app uses only Python standard library.
+# System Tray Mode:
+pystray
+pillow
