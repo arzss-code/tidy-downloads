@@ -5,7 +5,7 @@ Thanks for your interest in improving Tidy Downloads.
 ## Development Setup
 
 ```bash
-git clone https://github.com/your-username/tidy-downloads.git
+git clone https://github.com/arzss-code/tidy-downloads.git
 cd tidy-downloads
 python -m venv venv
 venv\Scripts\activate

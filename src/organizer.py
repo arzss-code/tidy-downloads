@@ -16,6 +16,7 @@ from __future__ import annotations
 import argparse
 import json
 import shutil
+import sys
 import time
 from dataclasses import dataclass
 from datetime import datetime
@@ -31,7 +32,17 @@ TEMP_DOWNLOAD_EXTENSIONS = {
 }
 
 
-PROJECT_ROOT = Path(__file__).resolve().parent.parent
+def get_app_dir() -> Path:
+    if getattr(sys, 'frozen', False):
+        return Path(sys.executable).parent
+    return Path(__file__).resolve().parent.parent
+
+def get_bundled_dir() -> Path:
+    if getattr(sys, 'frozen', False):
+        return Path(sys._MEIPASS)
+    return Path(__file__).resolve().parent.parent
+
+PROJECT_ROOT = get_app_dir()
 DEFAULT_DOWNLOADS_PATH = Path.home() / "Downloads"
 DEFAULT_CONFIG_PATH = PROJECT_ROOT / "config" / "rules.json"
 
@@ -54,7 +65,12 @@ def resolve_user_path(path_text: str) -> Path:
 def load_config(config_path: Path = DEFAULT_CONFIG_PATH) -> OrganizerConfig:
     """Load organizer rules from JSON config."""
     if not config_path.exists():
-        raise FileNotFoundError(f"Config file not found: {config_path}")
+        bundled_config = get_bundled_dir() / "config" / "rules.json"
+        if bundled_config.exists():
+            config_path.parent.mkdir(parents=True, exist_ok=True)
+            shutil.copy2(bundled_config, config_path)
+        else:
+            raise FileNotFoundError(f"Config file not found: {config_path}")
 
     with config_path.open("r", encoding="utf-8") as file:
         data = json.load(file)

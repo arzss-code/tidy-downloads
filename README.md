@@ -53,7 +53,7 @@ pip install -r requirements.txt
 ## Installation
 
 ```bash
-git clone https://github.com/your-username/tidy-downloads.git
+git clone https://github.com/arzss-code/tidy-downloads.git
 cd tidy-downloads
 ```
 
