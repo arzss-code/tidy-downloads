@@ -1,0 +1,372 @@
+{
+  "fallback_folder": "Lainnya/Belum Terkategori",
+  "log_file": "Lainnya/organizer-log.txt",
+  "folders": [
+    "Kuliah",
+    "Kuliah/Semester 6",
+    "Kuliah/Tugas",
+    "Kuliah/Materi",
+    "Kuliah/Laporan",
+    "Kuliah/Jurnal Paper",
+    "Kuliah/Sertifikat",
+    "Kuliah/Presentasi",
+    "Project",
+    "Project/Web",
+    "Project/Laravel",
+    "Project/NextJS React",
+    "Project/Flutter",
+    "Project/Unity",
+    "Project/IoT Arduino ESP32",
+    "Project/Python Data",
+    "Project/Database",
+    "Project/API Postman",
+    "Project/Git GitHub",
+    "Magang Kerja",
+    "Magang Kerja/CV Resume",
+    "Magang Kerja/Surat Lamaran",
+    "Magang Kerja/Portofolio",
+    "Magang Kerja/Sertifikat",
+    "Magang Kerja/Dokumen Pendukung",
+    "Magang Kerja/Lowongan Info",
+    "Design",
+    "Design/Asset 3D",
+    "Design/Logo",
+    "Design/Mockup",
+    "Design/Canva",
+    "Design/Figma UIUX",
+    "Design/Font",
+    "Design/Icon",
+    "Design/Illustration",
+    "Design/Branding",
+    "Design/Template",
+    "Dokumen",
+    "Dokumen/PDF",
+    "Dokumen/Word",
+    "Dokumen/Excel",
+    "Dokumen/PowerPoint",
+    "Dokumen/Text CSV",
+    "Dokumen/Ebook",
+    "Dokumen/Scan Dokumen",
+    "Gambar",
+    "Gambar/Foto",
+    "Gambar/PNG",
+    "Gambar/JPG JPEG",
+    "Gambar/SVG Vector",
+    "Gambar/Screenshot",
+    "Gambar/Wallpaper",
+    "Gambar/GIF WebP",
+    "Video",
+    "Video/MP4",
+    "Video/Screen Recording",
+    "Video/Editing Project",
+    "Video/Footage",
+    "Audio",
+    "Audio/Music",
+    "Audio/Voice Recording",
+    "Audio/SFX",
+    "Installer",
+    "Installer/Windows EXE MSI",
+    "Installer/Android APK",
+    "Installer/Drivers",
+    "Installer/ISO OS",
+    "Archive ZIP RAR",
+    "Archive ZIP RAR/ZIP",
+    "Archive ZIP RAR/RAR 7Z",
+    "Archive ZIP RAR/TAR GZ",
+    "Data Backup",
+    "Data Backup/Database",
+    "Data Backup/Backup Export",
+    "Data Backup/JSON XML",
+    "Data Backup/Dataset",
+    "Lainnya",
+    "Lainnya/Belum Terkategori",
+    "Lainnya/Sampah Cek Dulu"
+  ],
+  "keyword_rules": [
+    {
+      "folder": "Magang Kerja/CV Resume",
+      "keywords": [
+        "cv",
+        "curriculum vitae",
+        "resume"
+      ]
+    },
+    {
+      "folder": "Magang Kerja/Surat Lamaran",
+      "keywords": [
+        "surat lamaran",
+        "cover letter",
+        "lamaran"
+      ]
+    },
+    {
+      "folder": "Magang Kerja/Portofolio",
+      "keywords": [
+        "portofolio",
+        "portfolio"
+      ]
+    },
+    {
+      "folder": "Magang Kerja/Lowongan Info",
+      "keywords": [
+        "internship",
+        "intern",
+        "magang",
+        "lowongan",
+        "recruitment",
+        "interview"
+      ]
+    },
+    {
+      "folder": "Kuliah/Laporan",
+      "keywords": [
+        "laporan",
+        "report"
+      ]
+    },
+    {
+      "folder": "Kuliah/Tugas",
+      "keywords": [
+        "tugas",
+        "assignment",
+        "jobsheet",
+        "praktikum"
+      ]
+    },
+    {
+      "folder": "Kuliah/Materi",
+      "keywords": [
+        "materi",
+        "modul",
+        "handout"
+      ]
+    },
+    {
+      "folder": "Kuliah/Presentasi",
+      "keywords": [
+        "presentasi",
+        "presentation",
+        "slide"
+      ]
+    },
+    {
+      "folder": "Kuliah/Jurnal Paper",
+      "keywords": [
+        "jurnal",
+        "journal",
+        "paper"
+      ]
+    },
+    {
+      "folder": "Kuliah/Sertifikat",
+      "keywords": [
+        "sertifikat",
+        "certificate"
+      ]
+    },
+    {
+      "folder": "Design/Canva",
+      "keywords": [
+        "canva"
+      ]
+    },
+    {
+      "folder": "Design/Logo",
+      "keywords": [
+        "logo",
+        "logotype"
+      ]
+    },
+    {
+      "folder": "Design/Mockup",
+      "keywords": [
+        "mockup",
+        "mock up"
+      ]
+    },
+    {
+      "folder": "Design/Branding",
+      "keywords": [
+        "brand",
+        "branding"
+      ]
+    },
+    {
+      "folder": "Design/Template",
+      "keywords": [
+        "template"
+      ]
+    },
+    {
+      "folder": "Design/Icon",
+      "keywords": [
+        "icon"
+      ]
+    },
+    {
+      "folder": "Design/Illustration",
+      "keywords": [
+        "illustration",
+        "ilustrasi"
+      ]
+    },
+    {
+      "folder": "Gambar/Screenshot",
+      "keywords": [
+        "screenshot",
+        "screen shot",
+        "capture"
+      ]
+    },
+    {
+      "folder": "Gambar/Wallpaper",
+      "keywords": [
+        "wallpaper"
+      ]
+    },
+    {
+      "folder": "Video/Screen Recording",
+      "keywords": [
+        "screen recording",
+        "recording",
+        "rekaman layar"
+      ]
+    },
+    {
+      "folder": "Data Backup/Backup Export",
+      "keywords": [
+        "backup",
+        "export"
+      ]
+    },
+    {
+      "folder": "Data Backup/Dataset",
+      "keywords": [
+        "dataset",
+        "data set"
+      ]
+    }
+  ],
+  "extension_rules": {
+    ".pdf": "Dokumen/PDF",
+    ".doc": "Dokumen/Word",
+    ".docx": "Dokumen/Word",
+    ".odt": "Dokumen/Word",
+    ".rtf": "Dokumen/Word",
+    ".xls": "Dokumen/Excel",
+    ".xlsx": "Dokumen/Excel",
+    ".xlsm": "Dokumen/Excel",
+    ".ods": "Dokumen/Excel",
+    ".ppt": "Dokumen/PowerPoint",
+    ".pptx": "Dokumen/PowerPoint",
+    ".odp": "Dokumen/PowerPoint",
+    ".txt": "Dokumen/Text CSV",
+    ".csv": "Dokumen/Text CSV",
+    ".md": "Dokumen/Text CSV",
+    ".epub": "Dokumen/Ebook",
+    ".mobi": "Dokumen/Ebook",
+    ".png": "Gambar/PNG",
+    ".jpg": "Gambar/JPG JPEG",
+    ".jpeg": "Gambar/JPG JPEG",
+    ".jfif": "Gambar/JPG JPEG",
+    ".webp": "Gambar/GIF WebP",
+    ".gif": "Gambar/GIF WebP",
+    ".bmp": "Gambar/Foto",
+    ".tif": "Gambar/Foto",
+    ".tiff": "Gambar/Foto",
+    ".heic": "Gambar/Foto",
+    ".ico": "Design/Icon",
+    ".svg": "Gambar/SVG Vector",
+    ".eps": "Gambar/SVG Vector",
+    ".mp4": "Video/MP4",
+    ".mkv": "Video/Footage",
+    ".mov": "Video/Footage",
+    ".avi": "Video/Footage",
+    ".wmv": "Video/Footage",
+    ".webm": "Video/Footage",
+    ".flv": "Video/Footage",
+    ".m4v": "Video/Footage",
+    ".prproj": "Video/Editing Project",
+    ".aep": "Video/Editing Project",
+    ".mp3": "Audio/Music",
+    ".wav": "Audio/SFX",
+    ".m4a": "Audio/Voice Recording",
+    ".aac": "Audio/Music",
+    ".flac": "Audio/Music",
+    ".ogg": "Audio/Music",
+    ".opus": "Audio/Voice Recording",
+    ".amr": "Audio/Voice Recording",
+    ".exe": "Installer/Windows EXE MSI",
+    ".msi": "Installer/Windows EXE MSI",
+    ".apk": "Installer/Android APK",
+    ".apks": "Installer/Android APK",
+    ".xapk": "Installer/Android APK",
+    ".iso": "Installer/ISO OS",
+    ".img": "Installer/ISO OS",
+    ".dmg": "Installer/ISO OS",
+    ".deb": "Installer/Windows EXE MSI",
+    ".zip": "Archive ZIP RAR/ZIP",
+    ".rar": "Archive ZIP RAR/RAR 7Z",
+    ".7z": "Archive ZIP RAR/RAR 7Z",
+    ".tar": "Archive ZIP RAR/TAR GZ",
+    ".gz": "Archive ZIP RAR/TAR GZ",
+    ".bz2": "Archive ZIP RAR/TAR GZ",
+    ".fig": "Design/Figma UIUX",
+    ".xd": "Design/Figma UIUX",
+    ".psd": "Design/Template",
+    ".ai": "Design/Template",
+    ".sketch": "Design/Figma UIUX",
+    ".ttf": "Design/Font",
+    ".otf": "Design/Font",
+    ".woff": "Design/Font",
+    ".woff2": "Design/Font",
+    ".fbx": "Design/Asset 3D",
+    ".obj": "Design/Asset 3D",
+    ".blend": "Design/Asset 3D",
+    ".glb": "Design/Asset 3D",
+    ".gltf": "Design/Asset 3D",
+    ".stl": "Design/Asset 3D",
+    ".html": "Project/Web",
+    ".htm": "Project/Web",
+    ".css": "Project/Web",
+    ".scss": "Project/Web",
+    ".sass": "Project/Web",
+    ".js": "Project/NextJS React",
+    ".jsx": "Project/NextJS React",
+    ".ts": "Project/NextJS React",
+    ".tsx": "Project/NextJS React",
+    ".vue": "Project/Web",
+    ".astro": "Project/Web",
+    ".php": "Project/Laravel",
+    ".blade.php": "Project/Laravel",
+    ".dart": "Project/Flutter",
+    ".yaml": "Project/Flutter",
+    ".yml": "Project/Flutter",
+    ".cs": "Project/Unity",
+    ".unitypackage": "Project/Unity",
+    ".prefab": "Project/Unity",
+    ".mat": "Project/Unity",
+    ".shader": "Project/Unity",
+    ".ino": "Project/IoT Arduino ESP32",
+    ".py": "Project/Python Data",
+    ".ipynb": "Project/Python Data",
+    ".java": "Project/Web",
+    ".c": "Project/IoT Arduino ESP32",
+    ".cpp": "Project/IoT Arduino ESP32",
+    ".h": "Project/IoT Arduino ESP32",
+    ".sql": "Project/Database",
+    ".db": "Project/Database",
+    ".sqlite": "Project/Database",
+    ".sqlite3": "Project/Database",
+    ".env": "Project/Web",
+    ".gitignore": "Project/Git GitHub",
+    ".json": "Data Backup/JSON XML",
+    ".xml": "Data Backup/JSON XML",
+    ".bak": "Data Backup/Backup Export",
+    ".backup": "Data Backup/Backup Export",
+    ".sav": "Data Backup/Backup Export",
+    ".pkl": "Data Backup/Dataset",
+    ".parquet": "Data Backup/Dataset",
+    ".arff": "Data Backup/Dataset"
+  }
+}
