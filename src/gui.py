@@ -52,7 +52,7 @@ class TidyDownloadsApp:
         self._poll_output()
 
         self.root.protocol("WM_DELETE_WINDOW", self.hide_window)
-        self.root.withdraw()
+        # We no longer hide the window on startup
         self.tray_manager.start()
 
     def _build_ui(self) -> None:

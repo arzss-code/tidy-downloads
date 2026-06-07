@@ -13,10 +13,13 @@ env/
 organizer-log.txt
 
 # Build
+venv-build/
 build/
 dist/
 *.spec
 *.egg-info/
+version_info.txt
+generate_icon.py
 
 # OS
 .DS_Store
