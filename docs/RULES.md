@@ -44,3 +44,14 @@ If nothing matches, the file goes to:
 ```txt
 Lainnya/Belum Terkategori
 ```
+
+## 4. Multiple Watched Folders
+
+Set this in `config/rules.json`:
+
+```json
+"watch_paths": [
+  "C:/Users/YourName/Downloads",
+  "C:/Users/YourName/Desktop"
+]
+```

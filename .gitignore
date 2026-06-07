@@ -15,6 +15,7 @@ organizer-log.txt
 # Build
 build/
 dist/
+*.spec
 *.egg-info/
 
 # OS

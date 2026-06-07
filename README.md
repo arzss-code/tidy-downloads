@@ -1,21 +1,22 @@
 # Tidy Downloads
 
-Tidy Downloads is a lightweight Python utility that organizes your Downloads folder automatically.
+Tidy Downloads is a lightweight Python utility that organizes your files automatically.
 
-It moves files into clean folders based on:
-
-- File extension
-- Filename keywords
-- Custom rules from `config/rules.json`
+It can organize your Downloads folder or multiple folders using rules from `config/rules.json`.
 
 ## Features
 
-- Organize existing files in the Downloads folder
-- Watch Downloads in real time
-- Move files based on extension and keyword rules
-- Customizable folder rules using JSON
+- Organize existing files
+- Watch folders in real time
+- Support multiple watched folders
+- Categorize files by filename keyword and extension
 - Prevent duplicate filename overwrite
-- Local-first, no internet required
+- Simple Tkinter GUI
+- Built-in config editor
+- Windows startup scripts
+- PyInstaller build script
+- Unit tests
+- Local-first and no internet required
 - No file deletion
 
 ## Folder Categories
@@ -42,26 +43,26 @@ Downloads
 
 - Python 3.10 or newer
 
-No external Python packages are required.
+No external package is required for the core CLI and GUI.
+
+PyInstaller is only needed if you want to build `.exe`.
 
 ## Installation
-
-Clone the repository:
 
 ```bash
 git clone https://github.com/your-username/tidy-downloads.git
 cd tidy-downloads
 ```
 
-## Usage
+## CLI Usage
 
-### Organize Downloads once
+### Organize once
 
 ```bash
 python src/organizer.py
 ```
 
-### Watch Downloads automatically
+### Watch folders automatically
 
 ```bash
 python src/organizer.py --watch
@@ -73,42 +74,107 @@ python src/organizer.py --watch
 python src/organizer.py --dry-run
 ```
 
-### Watch with dry run
-
-```bash
-python src/organizer.py --watch --dry-run
-```
-
 ### Use custom folder path
 
 ```bash
 python src/organizer.py --path "D:\Downloads"
 ```
 
-### Use custom config
+### Use custom config file
 
 ```bash
 python src/organizer.py --config "config/rules.json"
 ```
 
-## Windows Quick Run
+## GUI Usage
 
-Use the included launcher:
+Run:
+
+```bash
+python src/gui.py
+```
+
+The GUI supports:
+
+- Add folder
+- Remove folder
+- Organize once
+- Start watch mode
+- Stop watch mode
+- Open config editor
+- Open Downloads folder
+
+## Multiple Watched Folders
+
+Edit `config/rules.json`:
+
+```json
+"watch_paths": [
+  "C:/Users/YourName/Downloads",
+  "C:/Users/YourName/Desktop"
+]
+```
+
+If `watch_paths` is empty or invalid, the app will use your default Downloads folder.
+
+## Windows Scripts
+
+Run app with menu:
 
 ```txt
 scripts/run_windows.bat
 ```
 
-To start automatically when Windows turns on:
+Run GUI:
+
+```txt
+scripts/run_gui_windows.bat
+```
+
+Run watch mode directly:
+
+```txt
+scripts/run_watch_windows.bat
+```
+
+Install startup shortcut:
 
 ```txt
 scripts/install_startup_windows.bat
 ```
 
-To remove from Windows startup:
+Remove startup shortcut:
 
 ```txt
 scripts/uninstall_startup_windows.bat
+```
+
+## Build `.exe`
+
+Install PyInstaller:
+
+```bash
+pip install pyinstaller
+```
+
+Then run:
+
+```txt
+scripts/build_exe_windows.bat
+```
+
+The `.exe` output will be available in:
+
+```txt
+dist/
+```
+
+## Tests
+
+Run unit tests:
+
+```bash
+python -m unittest discover tests
 ```
 
 ## Configuration
@@ -130,7 +196,7 @@ Example keyword rule:
 ```json
 {
   "folder": "Magang Kerja/CV Resume",
-  "keywords": ["cv", "curriculum vitae", "resume"]
+  "keywords": ["cv", "resume"]
 }
 ```
 
@@ -140,6 +206,10 @@ Keyword rules are checked before extension rules.
 
 This app does not delete files. It only moves files into categorized folders.
 
+## Notes
+
+System tray mode is not included yet because it needs an external dependency such as `pystray`. It is a good next roadmap item after GUI and `.exe` packaging.
+
 ## License
 
-This project is licensed under the MIT License.
+MIT License.

@@ -10,10 +10,16 @@ cd tidy-downloads
 python src/organizer.py --dry-run
 ```
 
+## Run Tests
+
+```bash
+python -m unittest discover tests
+```
+
 ## Ideas
 
 - Add more file extensions
 - Improve keyword rules
-- Add GUI
-- Add tests
-- Improve startup setup
+- Add system tray mode
+- Improve GUI config editor
+- Add scheduled cleanup

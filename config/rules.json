@@ -1,4 +1,7 @@
 {
+  "watch_paths": [
+    "/home/oai/Downloads"
+  ],
   "fallback_folder": "Lainnya/Belum Terkategori",
   "log_file": "Lainnya/organizer-log.txt",
   "folders": [
