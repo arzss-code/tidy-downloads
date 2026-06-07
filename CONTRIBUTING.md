@@ -7,6 +7,9 @@ Thanks for your interest in improving Tidy Downloads.
 ```bash
 git clone https://github.com/your-username/tidy-downloads.git
 cd tidy-downloads
+python -m venv venv
+venv\Scripts\activate
+pip install -r requirements.txt
 python src/organizer.py --dry-run
 ```
 
@@ -18,8 +21,8 @@ python -m unittest discover tests
 
 ## Ideas
 
-- Add more file extensions
-- Improve keyword rules
-- Add system tray mode
-- Improve GUI config editor
+- Add more file extensions and MIME types
+- Improve keyword rules algorithm
+- Cross-platform support (Mac/Linux)
 - Add scheduled cleanup
+- Integrate AI/ML for smart categorization

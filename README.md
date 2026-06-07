@@ -1,23 +1,25 @@
-# Tidy Downloads
+# 🧹 Tidy Downloads
 
-Tidy Downloads is a lightweight Python utility that organizes your files automatically.
+![Tidy Downloads Banner](docs/assets/banner.png)
 
-It can organize your Downloads folder or multiple folders using rules from `config/rules.json`.
+Tidy Downloads is a lightweight, smart Python utility that organizes your files automatically.
 
-## Features
+It can organize your Downloads folder or multiple folders using customizable rules from `config/rules.json`.
 
-- Organize existing files
-- Watch folders in real time
-- Support multiple watched folders
-- Categorize files by filename keyword and extension
-- Prevent duplicate filename overwrite
-- Simple Tkinter GUI
-- Built-in config editor
-- Windows startup scripts
-- PyInstaller build script
-- Unit tests
-- Local-first and no internet required
-- No file deletion
+## ✨ Features
+
+- 📁 **Organize existing files** instantly
+- 👁️ **Watch folders in real time** (Background Daemon)
+- 🗂️ **Support multiple watched folders** at once
+- 🏷️ **Categorize files** by filename keyword and extension
+- 🛡️ **Prevent duplicate filename overwrite** automatically
+- 🖥️ **Simple Tkinter GUI** for easy management
+- ⚙️ **Built-in config editor** to tweak your rules
+- 🚀 **Windows startup scripts** for run-on-boot
+- 📦 **PyInstaller build script** to generate standalone EXEs
+- 🧪 **Unit tests** included
+- 🔒 **Local-first and completely offline** (No internet required)
+- 🗑️ **No file deletion** (100% safe to use)
 
 ## Folder Categories
 
@@ -43,9 +45,10 @@ Downloads
 
 - Python 3.10 or newer
 
-No external package is required for the core CLI and GUI.
-
-PyInstaller is only needed if you want to build `.exe`.
+Install required packages:
+```bash
+pip install -r requirements.txt
+```
 
 ## Installation
 
@@ -151,13 +154,7 @@ scripts/uninstall_startup_windows.bat
 
 ## Build `.exe`
 
-Install PyInstaller:
-
-```bash
-pip install pyinstaller
-```
-
-Then run:
+You can easily build optimized standalone executables using the provided script. The script automatically creates an isolated virtual environment to keep the `.exe` sizes minimal.
 
 ```txt
 scripts/build_exe_windows.bat
@@ -206,9 +203,7 @@ Keyword rules are checked before extension rules.
 
 This app does not delete files. It only moves files into categorized folders.
 
-## Notes
-
-System tray mode is not included yet because it needs an external dependency such as `pystray`. It is a good next roadmap item after GUI and `.exe` packaging.
+System tray mode is fully supported. If you close the main GUI window with the 'X' button, the application will continue to run silently in the system tray. Right-click the tray icon to restore the window or quit the app completely.
 
 ## License
 
