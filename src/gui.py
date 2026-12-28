@@ -25,7 +25,7 @@ from organizer import (
     get_watch_paths_from_config,
     load_config,
     organize_existing,
-    watch_paths,
+    organize_new_files,
 )
 from tray import SystemTrayManager
 
@@ -179,36 +179,18 @@ class TidyDownloadsApp:
         self.log("Note: GUI watch mode uses a simple background thread. Close the app to stop completely.")
 
         def worker() -> None:
-            seen_files = {
-                path: {item.resolve() for item in path.iterdir() if item.is_file()}
-                for path in paths
-                if path.exists()
-            }
-
-            for path in paths:
-                try:
-                    organize_existing(path, config)
-                    self.output_queue.put(f"Initial organize complete: {path}")
-                except Exception as exc:
-                    self.output_queue.put(f"Failed initial organize {path}: {exc}")
+            seen_files: dict[Path, set[Path]] = {path: set() for path in paths}
 
             while not self.stop_requested:
                 for path in paths:
                     if not path.exists():
                         continue
 
-                    current_files = {item.resolve() for item in path.iterdir() if item.is_file()}
-                    new_files = current_files - seen_files.get(path, set())
-
-                    for file_resolved in new_files:
-                        try:
-                            from organizer import organize_file
-                            organize_file(Path(file_resolved), path, config)
-                            self.output_queue.put(f"Organized: {Path(file_resolved).name}")
-                        except Exception as exc:
-                            self.output_queue.put(f"Failed: {Path(file_resolved).name} | {exc}")
-
-                    seen_files[path] = {item.resolve() for item in path.iterdir() if item.is_file()}
+                    try:
+                        for moved in organize_new_files(path, config, seen_files[path]):
+                            self.output_queue.put(f"Organized: {moved.name}")
+                    except Exception as exc:
+                        self.output_queue.put(f"Failed {path}: {exc}")
 
                 time.sleep(3)
 
