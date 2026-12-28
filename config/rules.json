@@ -1,6 +1,13 @@
 {
   "watch_paths": [
-    "/home/oai/Downloads"
+    "~/Downloads"
+  ],
+  "inbox_folders": [
+    "Archive ZIP RAR",
+    "Audio",
+    "Dokumen",
+    "Installer",
+    "Video"
   ],
   "fallback_folder": "Lainnya/Belum Terkategori",
   "log_file": "Lainnya/organizer-log.txt",
@@ -85,13 +92,147 @@
     "Lainnya/Belum Terkategori",
     "Lainnya/Sampah Cek Dulu"
   ],
+  "type_groups": {
+    "documents": [
+      ".pdf",
+      ".doc",
+      ".docx",
+      ".odt",
+      ".rtf",
+      ".ppt",
+      ".pptx",
+      ".odp",
+      ".txt",
+      ".md",
+      ".epub",
+      ".mobi"
+    ],
+    "spreadsheets": [
+      ".xls",
+      ".xlsx",
+      ".xlsm",
+      ".ods",
+      ".csv",
+      ".tsv"
+    ],
+    "images": [
+      ".png",
+      ".jpg",
+      ".jpeg",
+      ".jfif",
+      ".webp",
+      ".avif",
+      ".gif",
+      ".bmp",
+      ".tif",
+      ".tiff",
+      ".heic",
+      ".svg",
+      ".eps",
+      ".ico"
+    ],
+    "design": [
+      ".psd",
+      ".ai",
+      ".fig",
+      ".xd",
+      ".sketch"
+    ],
+    "video": [
+      ".mp4",
+      ".mkv",
+      ".mov",
+      ".avi",
+      ".wmv",
+      ".webm",
+      ".flv",
+      ".m4v"
+    ],
+    "audio": [
+      ".mp3",
+      ".wav",
+      ".m4a",
+      ".aac",
+      ".flac",
+      ".ogg",
+      ".opus",
+      ".amr"
+    ],
+    "archives": [
+      ".zip",
+      ".rar",
+      ".7z",
+      ".tar",
+      ".gz",
+      ".bz2",
+      ".xz",
+      ".zst",
+      ".tgz",
+      ".tar.gz",
+      ".tar.bz2",
+      ".tar.xz"
+    ],
+    "installers": [
+      ".exe",
+      ".msi",
+      ".msix",
+      ".msixbundle",
+      ".appx",
+      ".appxbundle"
+    ],
+    "data": [
+      ".json",
+      ".xml",
+      ".sql",
+      ".db",
+      ".sqlite",
+      ".sqlite3",
+      ".bak",
+      ".backup",
+      ".sav",
+      ".pkl",
+      ".parquet",
+      ".arff"
+    ]
+  },
   "keyword_rules": [
+    {
+      "folder": "Installer/Drivers",
+      "keywords": [
+        "driver",
+        "chipset"
+      ],
+      "types": [
+        "installers",
+        "archives"
+      ]
+    },
+    {
+      "folder": "Project/Git GitHub",
+      "patterns": [
+        "-(main|master|develop)$"
+      ],
+      "types": [
+        "archives"
+      ]
+    },
     {
       "folder": "Magang Kerja/CV Resume",
       "keywords": [
         "cv",
         "curriculum vitae",
         "resume"
+      ],
+      "exclude": [
+        "laporan",
+        "dana",
+        "invoice",
+        "faktur",
+        "kontrak"
+      ],
+      "types": [
+        "documents",
+        "images"
       ]
     },
     {
@@ -100,6 +241,9 @@
         "surat lamaran",
         "cover letter",
         "lamaran"
+      ],
+      "types": [
+        "documents"
       ]
     },
     {
@@ -107,24 +251,51 @@
       "keywords": [
         "portofolio",
         "portfolio"
+      ],
+      "types": [
+        "documents",
+        "images",
+        "archives"
       ]
     },
     {
       "folder": "Magang Kerja/Lowongan Info",
       "keywords": [
-        "internship",
-        "intern",
-        "magang",
         "lowongan",
         "recruitment",
-        "interview"
+        "rekrutmen",
+        "interview",
+        "job description"
+      ],
+      "types": [
+        "documents",
+        "images"
+      ]
+    },
+    {
+      "folder": "Magang Kerja/Dokumen Pendukung",
+      "keywords": [
+        "magang",
+        "internship",
+        "intern",
+        "pkl"
+      ],
+      "exclude": [
+        "laporan"
+      ],
+      "types": [
+        "documents"
       ]
     },
     {
       "folder": "Kuliah/Laporan",
       "keywords": [
         "laporan",
-        "report"
+        "lab report",
+        "final report"
+      ],
+      "types": [
+        "documents"
       ]
     },
     {
@@ -134,6 +305,11 @@
         "assignment",
         "jobsheet",
         "praktikum"
+      ],
+      "types": [
+        "documents",
+        "spreadsheets",
+        "archives"
       ]
     },
     {
@@ -142,6 +318,10 @@
         "materi",
         "modul",
         "handout"
+      ],
+      "types": [
+        "documents",
+        "archives"
       ]
     },
     {
@@ -150,6 +330,9 @@
         "presentasi",
         "presentation",
         "slide"
+      ],
+      "types": [
+        "documents"
       ]
     },
     {
@@ -158,6 +341,9 @@
         "jurnal",
         "journal",
         "paper"
+      ],
+      "types": [
+        "documents"
       ]
     },
     {
@@ -165,52 +351,10 @@
       "keywords": [
         "sertifikat",
         "certificate"
-      ]
-    },
-    {
-      "folder": "Design/Canva",
-      "keywords": [
-        "canva"
-      ]
-    },
-    {
-      "folder": "Design/Logo",
-      "keywords": [
-        "logo",
-        "logotype"
-      ]
-    },
-    {
-      "folder": "Design/Mockup",
-      "keywords": [
-        "mockup",
-        "mock up"
-      ]
-    },
-    {
-      "folder": "Design/Branding",
-      "keywords": [
-        "brand",
-        "branding"
-      ]
-    },
-    {
-      "folder": "Design/Template",
-      "keywords": [
-        "template"
-      ]
-    },
-    {
-      "folder": "Design/Icon",
-      "keywords": [
-        "icon"
-      ]
-    },
-    {
-      "folder": "Design/Illustration",
-      "keywords": [
-        "illustration",
-        "ilustrasi"
+      ],
+      "types": [
+        "documents",
+        "images"
       ]
     },
     {
@@ -218,13 +362,111 @@
       "keywords": [
         "screenshot",
         "screen shot",
-        "capture"
+        "capture",
+        "tangkapan layar",
+        "cuplikan layar"
+      ],
+      "types": [
+        "images"
       ]
     },
     {
       "folder": "Gambar/Wallpaper",
       "keywords": [
         "wallpaper"
+      ],
+      "types": [
+        "images"
+      ]
+    },
+    {
+      "folder": "Design/Canva",
+      "keywords": [
+        "canva"
+      ],
+      "types": [
+        "documents",
+        "images",
+        "design",
+        "archives"
+      ]
+    },
+    {
+      "folder": "Design/Logo",
+      "keywords": [
+        "logo",
+        "logotype"
+      ],
+      "types": [
+        "images",
+        "design",
+        "archives"
+      ]
+    },
+    {
+      "folder": "Design/Mockup",
+      "keywords": [
+        "mockup",
+        "mock up"
+      ],
+      "types": [
+        "images",
+        "design",
+        "archives"
+      ]
+    },
+    {
+      "folder": "Design/Branding",
+      "keywords": [
+        "brand",
+        "branding"
+      ],
+      "types": [
+        "images",
+        "design",
+        "archives"
+      ]
+    },
+    {
+      "folder": "Design/Template",
+      "keywords": [
+        "template"
+      ],
+      "types": [
+        "images",
+        "design"
+      ]
+    },
+    {
+      "folder": "Design/Icon",
+      "keywords": [
+        "icon"
+      ],
+      "types": [
+        "images",
+        "design",
+        "archives"
+      ]
+    },
+    {
+      "folder": "Design/Illustration",
+      "keywords": [
+        "illustration",
+        "ilustrasi"
+      ],
+      "types": [
+        "images",
+        "design",
+        "archives"
+      ]
+    },
+    {
+      "folder": "Gambar/Foto",
+      "patterns": [
+        "^(IMG|PXL|DSC)[-_]?\\d{4,}"
+      ],
+      "types": [
+        "images"
       ]
     },
     {
@@ -233,13 +475,20 @@
         "screen recording",
         "recording",
         "rekaman layar"
+      ],
+      "types": [
+        "video"
       ]
     },
     {
-      "folder": "Data Backup/Backup Export",
+      "folder": "Audio/Voice Recording",
       "keywords": [
-        "backup",
-        "export"
+        "recording",
+        "rekaman",
+        "voice note"
+      ],
+      "types": [
+        "audio"
       ]
     },
     {
@@ -247,6 +496,23 @@
       "keywords": [
         "dataset",
         "data set"
+      ],
+      "types": [
+        "data",
+        "spreadsheets",
+        "archives"
+      ]
+    },
+    {
+      "folder": "Data Backup/Backup Export",
+      "keywords": [
+        "backup",
+        "export"
+      ],
+      "types": [
+        "data",
+        "spreadsheets",
+        "archives"
       ]
     }
   ],
@@ -370,6 +636,29 @@
     ".sav": "Data Backup/Backup Export",
     ".pkl": "Data Backup/Dataset",
     ".parquet": "Data Backup/Dataset",
-    ".arff": "Data Backup/Dataset"
+    ".arff": "Data Backup/Dataset",
+    ".bib": "Kuliah/Jurnal Paper",
+    ".ris": "Kuliah/Jurnal Paper",
+    ".tsv": "Dokumen/Text CSV",
+    ".avif": "Gambar/GIF WebP",
+    ".cur": "Design/Icon",
+    ".ani": "Design/Icon",
+    ".mhtml": "Project/Web",
+    ".mht": "Project/Web",
+    ".ps1": "Project",
+    ".bat": "Project",
+    ".cmd": "Project",
+    ".sh": "Project",
+    ".msix": "Installer/Windows EXE MSI",
+    ".msixbundle": "Installer/Windows EXE MSI",
+    ".appx": "Installer/Windows EXE MSI",
+    ".appxbundle": "Installer/Windows EXE MSI",
+    ".aab": "Installer/Android APK",
+    ".tgz": "Archive ZIP RAR/TAR GZ",
+    ".xz": "Archive ZIP RAR/TAR GZ",
+    ".zst": "Archive ZIP RAR/TAR GZ",
+    ".tar.gz": "Archive ZIP RAR/TAR GZ",
+    ".tar.bz2": "Archive ZIP RAR/TAR GZ",
+    ".tar.xz": "Archive ZIP RAR/TAR GZ"
   }
 }

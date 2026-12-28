@@ -197,7 +197,7 @@ Example keyword rule:
 }
 ```
 
-Keyword rules are checked before extension rules.
+Keyword rules are checked before extension rules. See [docs/RULES.md](docs/RULES.md) for file type limits, exclusions, patterns, and inbox folders.
 
 ## Safety
 
