@@ -28,7 +28,6 @@ class KeywordRule(TypedDict, total=False):
 
 @dataclass
 class OrganizerConfig:
-    folders: list[str]
     extension_rules: dict[str, str]
     keyword_rules: list[KeywordRule]
     fallback_folder: str

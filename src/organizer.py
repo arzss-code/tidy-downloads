@@ -78,10 +78,9 @@ def load_config(config_path: Path = DEFAULT_CONFIG_PATH) -> OrganizerConfig:
         data = json.load(file)
 
     config = OrganizerConfig(
-        folders=data.get("folders", []),
         extension_rules={key.lower(): value for key, value in data.get("extension_rules", {}).items()},
         keyword_rules=data.get("keyword_rules", []),
-        fallback_folder=data.get("fallback_folder", "Lainnya/Belum Terkategori"),
+        fallback_folder=data.get("fallback_folder", "Lainnya"),
         log_file=data.get("log_file", "Lainnya/organizer-log.txt"),
         watch_paths=data.get("watch_paths", []),
         type_groups={
@@ -92,12 +91,6 @@ def load_config(config_path: Path = DEFAULT_CONFIG_PATH) -> OrganizerConfig:
     )
     validate_rules(config)
     return config
-
-
-def create_folders(base_path: Path, config: OrganizerConfig) -> None:
-    """Create all configured folders inside a base path."""
-    for folder in config.folders:
-        (base_path / folder).mkdir(parents=True, exist_ok=True)
 
 
 def get_log_path(base_path: Path, config: OrganizerConfig) -> Path:
@@ -134,9 +127,23 @@ def is_system_file(file_path: Path) -> bool:
     return bool(attributes & HIDDEN_OR_SYSTEM)
 
 
+def is_file_locked(file_path: Path) -> bool:
+    """
+    Return True if another program holds the file open (Windows).
+
+    Renaming a file to its own name changes nothing, but fails while it is locked. Moving a
+    locked file would copy it and leave the original behind.
+    """
+    try:
+        file_path.rename(file_path)
+    except OSError:
+        return True
+    return False
+
+
 def is_file_ready(file_path: Path, checks: int = 3, delay: float = 0.5) -> bool:
     """
-    Return True if file size is stable.
+    Return True if file size is stable and no program holds the file open.
 
     This helps avoid moving incomplete downloads.
     """
@@ -155,7 +162,7 @@ def is_file_ready(file_path: Path, checks: int = 3, delay: float = 0.5) -> bool:
             return False
 
         if current_size == previous_size:
-            return True
+            return not is_file_locked(file_path)
 
         previous_size = current_size
         time.sleep(delay)
@@ -245,9 +252,16 @@ def organize_new_files(base_path: Path, config: OrganizerConfig, seen: set[Path]
     moved: list[Path] = []
 
     for file_path in list_files(base_path, config):
+        if file_path in seen or is_temporary_download(file_path):
+            continue
+        # A file already in its folder needs no readiness wait. With many of them the first
+        # poll would otherwise take half a second each.
+        if file_path.parent == base_path / get_target_folder(file_path, config):
+            seen.add(file_path)
+            continue
         # Check readiness once: a second check could pass after the first one failed,
         # which would mark the file as seen without ever moving it.
-        if file_path in seen or not is_file_ready(file_path):
+        if not is_file_ready(file_path):
             continue
         if organize_file(file_path, base_path, config, dry_run=dry_run, ready=True):
             moved.append(file_path)
@@ -261,9 +275,6 @@ def organize_existing(base_path: Path, config: OrganizerConfig, dry_run: bool = 
     """Organize all files directly inside a base folder."""
     if not base_path.exists():
         raise FileNotFoundError(f"Folder not found: {base_path}")
-
-    if not dry_run:
-        create_folders(base_path, config)
 
     moved_count = 0
 
@@ -310,16 +321,20 @@ def watch_paths(paths: list[Path], config: OrganizerConfig, dry_run: bool = Fals
 
     print("\nAuto organizer is running. Press CTRL + C to stop.\n")
 
-    if not dry_run:
-        for path in paths:
-            create_folders(path, config)
-
     seen_files: dict[Path, set[Path]] = {path: set() for path in paths}
+    last_errors: dict[Path, str] = {}
 
     try:
         while True:
             for path in paths:
-                organize_new_files(path, config, seen_files[path], dry_run=dry_run)
+                try:
+                    organize_new_files(path, config, seen_files[path], dry_run=dry_run)
+                    last_errors.pop(path, None)
+                except OSError as exc:
+                    # Keep watching, and report a repeating error only once.
+                    if last_errors.get(path) != str(exc):
+                        last_errors[path] = str(exc)
+                        print(f"[ERROR] {path}: {exc}")
 
             time.sleep(interval)
 

@@ -3,95 +3,14 @@
     "~/Downloads"
   ],
   "inbox_folders": [
-    "Archive ZIP RAR",
+    "Arsip",
     "Audio",
     "Dokumen",
     "Installer",
     "Video"
   ],
-  "fallback_folder": "Lainnya/Belum Terkategori",
+  "fallback_folder": "Lainnya",
   "log_file": "Lainnya/organizer-log.txt",
-  "folders": [
-    "Kuliah",
-    "Kuliah/Semester 6",
-    "Kuliah/Tugas",
-    "Kuliah/Materi",
-    "Kuliah/Laporan",
-    "Kuliah/Jurnal Paper",
-    "Kuliah/Sertifikat",
-    "Kuliah/Presentasi",
-    "Project",
-    "Project/Web",
-    "Project/Laravel",
-    "Project/NextJS React",
-    "Project/Flutter",
-    "Project/Unity",
-    "Project/IoT Arduino ESP32",
-    "Project/Python Data",
-    "Project/Database",
-    "Project/API Postman",
-    "Project/Git GitHub",
-    "Magang Kerja",
-    "Magang Kerja/CV Resume",
-    "Magang Kerja/Surat Lamaran",
-    "Magang Kerja/Portofolio",
-    "Magang Kerja/Sertifikat",
-    "Magang Kerja/Dokumen Pendukung",
-    "Magang Kerja/Lowongan Info",
-    "Design",
-    "Design/Asset 3D",
-    "Design/Logo",
-    "Design/Mockup",
-    "Design/Canva",
-    "Design/Figma UIUX",
-    "Design/Font",
-    "Design/Icon",
-    "Design/Illustration",
-    "Design/Branding",
-    "Design/Template",
-    "Dokumen",
-    "Dokumen/PDF",
-    "Dokumen/Word",
-    "Dokumen/Excel",
-    "Dokumen/PowerPoint",
-    "Dokumen/Text CSV",
-    "Dokumen/Ebook",
-    "Dokumen/Scan Dokumen",
-    "Gambar",
-    "Gambar/Foto",
-    "Gambar/PNG",
-    "Gambar/JPG JPEG",
-    "Gambar/SVG Vector",
-    "Gambar/Screenshot",
-    "Gambar/Wallpaper",
-    "Gambar/GIF WebP",
-    "Video",
-    "Video/MP4",
-    "Video/Screen Recording",
-    "Video/Editing Project",
-    "Video/Footage",
-    "Audio",
-    "Audio/Music",
-    "Audio/Voice Recording",
-    "Audio/SFX",
-    "Installer",
-    "Installer/Windows EXE MSI",
-    "Installer/Android APK",
-    "Installer/Drivers",
-    "Installer/ISO OS",
-    "Archive ZIP RAR",
-    "Archive ZIP RAR/ZIP",
-    "Archive ZIP RAR/RAR 7Z",
-    "Archive ZIP RAR/TAR GZ",
-    "Data Backup",
-    "Data Backup/Database",
-    "Data Backup/Backup Export",
-    "Data Backup/JSON XML",
-    "Data Backup/Dataset",
-    "Lainnya",
-    "Lainnya/Belum Terkategori",
-    "Lainnya/Sampah Cek Dulu"
-  ],
   "type_groups": {
     "documents": [
       ".pdf",
@@ -183,21 +102,14 @@
     "data": [
       ".json",
       ".xml",
-      ".sql",
-      ".db",
-      ".sqlite",
-      ".sqlite3",
       ".bak",
       ".backup",
-      ".sav",
-      ".pkl",
-      ".parquet",
-      ".arff"
+      ".sav"
     ]
   },
   "keyword_rules": [
     {
-      "folder": "Installer/Drivers",
+      "folder": "Installer/Driver",
       "keywords": [
         "driver",
         "chipset"
@@ -208,7 +120,7 @@
       ]
     },
     {
-      "folder": "Project/Git GitHub",
+      "folder": "Kode/Repo GitHub",
       "patterns": [
         "-(main|master|develop)$"
       ],
@@ -217,7 +129,25 @@
       ]
     },
     {
-      "folder": "Magang Kerja/CV Resume",
+      "folder": "Kerja/QA",
+      "keywords": [
+        "test case",
+        "testcase",
+        "tc",
+        "test report",
+        "testing report",
+        "bug report",
+        "retest",
+        "uat",
+        "qa"
+      ],
+      "types": [
+        "documents",
+        "spreadsheets"
+      ]
+    },
+    {
+      "folder": "Kerja/CV",
       "keywords": [
         "cv",
         "curriculum vitae",
@@ -236,7 +166,7 @@
       ]
     },
     {
-      "folder": "Magang Kerja/Surat Lamaran",
+      "folder": "Kerja/Surat Lamaran",
       "keywords": [
         "surat lamaran",
         "cover letter",
@@ -247,7 +177,7 @@
       ]
     },
     {
-      "folder": "Magang Kerja/Portofolio",
+      "folder": "Kerja/Portofolio",
       "keywords": [
         "portofolio",
         "portfolio"
@@ -259,7 +189,7 @@
       ]
     },
     {
-      "folder": "Magang Kerja/Lowongan Info",
+      "folder": "Kerja/Lowongan",
       "keywords": [
         "lowongan",
         "recruitment",
@@ -273,7 +203,7 @@
       ]
     },
     {
-      "folder": "Magang Kerja/Dokumen Pendukung",
+      "folder": "Kerja/Magang",
       "keywords": [
         "magang",
         "internship",
@@ -288,11 +218,27 @@
       ]
     },
     {
+      "folder": "Kerja/Sertifikat",
+      "keywords": [
+        "sertifikat",
+        "certificate"
+      ],
+      "types": [
+        "documents",
+        "images"
+      ]
+    },
+    {
       "folder": "Kuliah/Laporan",
       "keywords": [
         "laporan",
         "lab report",
         "final report"
+      ],
+      "exclude": [
+        "dana",
+        "keuangan",
+        "pesanan"
       ],
       "types": [
         "documents"
@@ -336,7 +282,7 @@
       ]
     },
     {
-      "folder": "Kuliah/Jurnal Paper",
+      "folder": "Kuliah/Jurnal",
       "keywords": [
         "jurnal",
         "journal",
@@ -344,17 +290,6 @@
       ],
       "types": [
         "documents"
-      ]
-    },
-    {
-      "folder": "Kuliah/Sertifikat",
-      "keywords": [
-        "sertifikat",
-        "certificate"
-      ],
-      "types": [
-        "documents",
-        "images"
       ]
     },
     {
@@ -380,7 +315,7 @@
       ]
     },
     {
-      "folder": "Design/Canva",
+      "folder": "Desain/Canva",
       "keywords": [
         "canva"
       ],
@@ -392,7 +327,7 @@
       ]
     },
     {
-      "folder": "Design/Logo",
+      "folder": "Desain/Logo",
       "keywords": [
         "logo",
         "logotype"
@@ -404,7 +339,7 @@
       ]
     },
     {
-      "folder": "Design/Mockup",
+      "folder": "Desain/Mockup",
       "keywords": [
         "mockup",
         "mock up"
@@ -416,7 +351,7 @@
       ]
     },
     {
-      "folder": "Design/Branding",
+      "folder": "Desain/Branding",
       "keywords": [
         "brand",
         "branding"
@@ -428,7 +363,7 @@
       ]
     },
     {
-      "folder": "Design/Template",
+      "folder": "Desain/Template",
       "keywords": [
         "template"
       ],
@@ -438,9 +373,10 @@
       ]
     },
     {
-      "folder": "Design/Icon",
+      "folder": "Desain/Ikon",
       "keywords": [
-        "icon"
+        "icon",
+        "ikon"
       ],
       "types": [
         "images",
@@ -449,7 +385,7 @@
       ]
     },
     {
-      "folder": "Design/Illustration",
+      "folder": "Desain/Ilustrasi",
       "keywords": [
         "illustration",
         "ilustrasi"
@@ -463,25 +399,30 @@
     {
       "folder": "Gambar/Foto",
       "patterns": [
-        "^(IMG|PXL|DSC)[-_]?\\d{4,}"
+        "^(IMG|PXL|DSC)[-_]?\\d{4,}",
+        "^WhatsApp Image "
       ],
       "types": [
         "images"
       ]
     },
     {
-      "folder": "Video/Screen Recording",
+      "folder": "Video/Rekaman Layar",
       "keywords": [
         "screen recording",
+        "screencast",
         "recording",
         "rekaman layar"
+      ],
+      "patterns": [
+        "^\\d{4}-\\d{2}-\\d{2} \\d{2}-\\d{2}-\\d{2}$"
       ],
       "types": [
         "video"
       ]
     },
     {
-      "folder": "Audio/Voice Recording",
+      "folder": "Audio/Rekaman",
       "keywords": [
         "recording",
         "rekaman",
@@ -492,7 +433,7 @@
       ]
     },
     {
-      "folder": "Data Backup/Dataset",
+      "folder": "Data/Dataset",
       "keywords": [
         "dataset",
         "data set"
@@ -504,10 +445,11 @@
       ]
     },
     {
-      "folder": "Data Backup/Backup Export",
+      "folder": "Data/Ekspor",
       "keywords": [
         "backup",
-        "export"
+        "export",
+        "ekspor"
       ],
       "types": [
         "data",
@@ -529,136 +471,136 @@
     ".ppt": "Dokumen/PowerPoint",
     ".pptx": "Dokumen/PowerPoint",
     ".odp": "Dokumen/PowerPoint",
-    ".txt": "Dokumen/Text CSV",
-    ".csv": "Dokumen/Text CSV",
-    ".md": "Dokumen/Text CSV",
+    ".txt": "Dokumen/Teks dan CSV",
+    ".csv": "Dokumen/Teks dan CSV",
+    ".md": "Dokumen/Teks dan CSV",
+    ".tsv": "Dokumen/Teks dan CSV",
     ".epub": "Dokumen/Ebook",
     ".mobi": "Dokumen/Ebook",
+    ".bib": "Kuliah/Jurnal",
+    ".ris": "Kuliah/Jurnal",
     ".png": "Gambar/PNG",
-    ".jpg": "Gambar/JPG JPEG",
-    ".jpeg": "Gambar/JPG JPEG",
-    ".jfif": "Gambar/JPG JPEG",
-    ".webp": "Gambar/GIF WebP",
-    ".gif": "Gambar/GIF WebP",
+    ".jpg": "Gambar/JPG",
+    ".jpeg": "Gambar/JPG",
+    ".jfif": "Gambar/JPG",
+    ".webp": "Gambar/GIF dan WebP",
+    ".gif": "Gambar/GIF dan WebP",
+    ".avif": "Gambar/GIF dan WebP",
     ".bmp": "Gambar/Foto",
     ".tif": "Gambar/Foto",
     ".tiff": "Gambar/Foto",
     ".heic": "Gambar/Foto",
-    ".ico": "Design/Icon",
-    ".svg": "Gambar/SVG Vector",
-    ".eps": "Gambar/SVG Vector",
-    ".mp4": "Video/MP4",
-    ".mkv": "Video/Footage",
-    ".mov": "Video/Footage",
-    ".avi": "Video/Footage",
-    ".wmv": "Video/Footage",
-    ".webm": "Video/Footage",
-    ".flv": "Video/Footage",
-    ".m4v": "Video/Footage",
-    ".prproj": "Video/Editing Project",
-    ".aep": "Video/Editing Project",
-    ".mp3": "Audio/Music",
-    ".wav": "Audio/SFX",
-    ".m4a": "Audio/Voice Recording",
-    ".aac": "Audio/Music",
-    ".flac": "Audio/Music",
-    ".ogg": "Audio/Music",
-    ".opus": "Audio/Voice Recording",
-    ".amr": "Audio/Voice Recording",
-    ".exe": "Installer/Windows EXE MSI",
-    ".msi": "Installer/Windows EXE MSI",
-    ".apk": "Installer/Android APK",
-    ".apks": "Installer/Android APK",
-    ".xapk": "Installer/Android APK",
-    ".iso": "Installer/ISO OS",
-    ".img": "Installer/ISO OS",
-    ".dmg": "Installer/ISO OS",
-    ".deb": "Installer/Windows EXE MSI",
-    ".zip": "Archive ZIP RAR/ZIP",
-    ".rar": "Archive ZIP RAR/RAR 7Z",
-    ".7z": "Archive ZIP RAR/RAR 7Z",
-    ".tar": "Archive ZIP RAR/TAR GZ",
-    ".gz": "Archive ZIP RAR/TAR GZ",
-    ".bz2": "Archive ZIP RAR/TAR GZ",
-    ".fig": "Design/Figma UIUX",
-    ".xd": "Design/Figma UIUX",
-    ".psd": "Design/Template",
-    ".ai": "Design/Template",
-    ".sketch": "Design/Figma UIUX",
-    ".ttf": "Design/Font",
-    ".otf": "Design/Font",
-    ".woff": "Design/Font",
-    ".woff2": "Design/Font",
-    ".fbx": "Design/Asset 3D",
-    ".obj": "Design/Asset 3D",
-    ".blend": "Design/Asset 3D",
-    ".glb": "Design/Asset 3D",
-    ".gltf": "Design/Asset 3D",
-    ".stl": "Design/Asset 3D",
-    ".html": "Project/Web",
-    ".htm": "Project/Web",
-    ".css": "Project/Web",
-    ".scss": "Project/Web",
-    ".sass": "Project/Web",
-    ".js": "Project/NextJS React",
-    ".jsx": "Project/NextJS React",
-    ".ts": "Project/NextJS React",
-    ".tsx": "Project/NextJS React",
-    ".vue": "Project/Web",
-    ".astro": "Project/Web",
-    ".php": "Project/Laravel",
-    ".blade.php": "Project/Laravel",
-    ".dart": "Project/Flutter",
-    ".yaml": "Project/Flutter",
-    ".yml": "Project/Flutter",
-    ".cs": "Project/Unity",
-    ".unitypackage": "Project/Unity",
-    ".prefab": "Project/Unity",
-    ".mat": "Project/Unity",
-    ".shader": "Project/Unity",
-    ".ino": "Project/IoT Arduino ESP32",
-    ".py": "Project/Python Data",
-    ".ipynb": "Project/Python Data",
-    ".java": "Project/Web",
-    ".c": "Project/IoT Arduino ESP32",
-    ".cpp": "Project/IoT Arduino ESP32",
-    ".h": "Project/IoT Arduino ESP32",
-    ".sql": "Project/Database",
-    ".db": "Project/Database",
-    ".sqlite": "Project/Database",
-    ".sqlite3": "Project/Database",
-    ".env": "Project/Web",
-    ".gitignore": "Project/Git GitHub",
-    ".json": "Data Backup/JSON XML",
-    ".xml": "Data Backup/JSON XML",
-    ".bak": "Data Backup/Backup Export",
-    ".backup": "Data Backup/Backup Export",
-    ".sav": "Data Backup/Backup Export",
-    ".pkl": "Data Backup/Dataset",
-    ".parquet": "Data Backup/Dataset",
-    ".arff": "Data Backup/Dataset",
-    ".bib": "Kuliah/Jurnal Paper",
-    ".ris": "Kuliah/Jurnal Paper",
-    ".tsv": "Dokumen/Text CSV",
-    ".avif": "Gambar/GIF WebP",
-    ".cur": "Design/Icon",
-    ".ani": "Design/Icon",
-    ".mhtml": "Project/Web",
-    ".mht": "Project/Web",
-    ".ps1": "Project",
-    ".bat": "Project",
-    ".cmd": "Project",
-    ".sh": "Project",
-    ".msix": "Installer/Windows EXE MSI",
-    ".msixbundle": "Installer/Windows EXE MSI",
-    ".appx": "Installer/Windows EXE MSI",
-    ".appxbundle": "Installer/Windows EXE MSI",
-    ".aab": "Installer/Android APK",
-    ".tgz": "Archive ZIP RAR/TAR GZ",
-    ".xz": "Archive ZIP RAR/TAR GZ",
-    ".zst": "Archive ZIP RAR/TAR GZ",
-    ".tar.gz": "Archive ZIP RAR/TAR GZ",
-    ".tar.bz2": "Archive ZIP RAR/TAR GZ",
-    ".tar.xz": "Archive ZIP RAR/TAR GZ"
+    ".svg": "Gambar/Vektor",
+    ".eps": "Gambar/Vektor",
+    ".ico": "Desain/Ikon",
+    ".cur": "Desain/Ikon",
+    ".ani": "Desain/Ikon",
+    ".psd": "Desain",
+    ".ai": "Desain",
+    ".fig": "Desain/Figma",
+    ".xd": "Desain/Figma",
+    ".sketch": "Desain/Figma",
+    ".ttf": "Desain/Font",
+    ".otf": "Desain/Font",
+    ".woff": "Desain/Font",
+    ".woff2": "Desain/Font",
+    ".fbx": "Desain/Aset 3D",
+    ".obj": "Desain/Aset 3D",
+    ".blend": "Desain/Aset 3D",
+    ".glb": "Desain/Aset 3D",
+    ".gltf": "Desain/Aset 3D",
+    ".stl": "Desain/Aset 3D",
+    ".mp4": "Video",
+    ".mkv": "Video",
+    ".mov": "Video",
+    ".avi": "Video",
+    ".wmv": "Video",
+    ".webm": "Video",
+    ".flv": "Video",
+    ".m4v": "Video",
+    ".prproj": "Video/Proyek Edit",
+    ".aep": "Video/Proyek Edit",
+    ".mp3": "Audio/Musik",
+    ".aac": "Audio/Musik",
+    ".flac": "Audio/Musik",
+    ".ogg": "Audio/Musik",
+    ".wav": "Audio/Efek Suara",
+    ".m4a": "Audio/Rekaman",
+    ".opus": "Audio/Rekaman",
+    ".amr": "Audio/Rekaman",
+    ".dmg": "Installer",
+    ".deb": "Installer",
+    ".exe": "Installer/Windows",
+    ".msi": "Installer/Windows",
+    ".msix": "Installer/Windows",
+    ".msixbundle": "Installer/Windows",
+    ".appx": "Installer/Windows",
+    ".appxbundle": "Installer/Windows",
+    ".apk": "Installer/Android",
+    ".apks": "Installer/Android",
+    ".xapk": "Installer/Android",
+    ".aab": "Installer/Android",
+    ".iso": "Installer/ISO",
+    ".img": "Installer/ISO",
+    ".zip": "Arsip",
+    ".rar": "Arsip",
+    ".7z": "Arsip",
+    ".tar": "Arsip",
+    ".gz": "Arsip",
+    ".bz2": "Arsip",
+    ".xz": "Arsip",
+    ".zst": "Arsip",
+    ".tgz": "Arsip",
+    ".tar.gz": "Arsip",
+    ".tar.bz2": "Arsip",
+    ".tar.xz": "Arsip",
+    ".html": "Kode/Web",
+    ".htm": "Kode/Web",
+    ".mhtml": "Kode/Web",
+    ".mht": "Kode/Web",
+    ".css": "Kode/Web",
+    ".scss": "Kode/Web",
+    ".sass": "Kode/Web",
+    ".js": "Kode/Web",
+    ".jsx": "Kode/Web",
+    ".ts": "Kode/Web",
+    ".tsx": "Kode/Web",
+    ".vue": "Kode/Web",
+    ".astro": "Kode/Web",
+    ".php": "Kode/Web",
+    ".blade.php": "Kode/Web",
+    ".dart": "Kode/Flutter",
+    ".cs": "Kode/Unity",
+    ".unitypackage": "Kode/Unity",
+    ".prefab": "Kode/Unity",
+    ".mat": "Kode/Unity",
+    ".shader": "Kode/Unity",
+    ".ino": "Kode/Arduino",
+    ".c": "Kode/Arduino",
+    ".cpp": "Kode/Arduino",
+    ".h": "Kode/Arduino",
+    ".py": "Kode/Python",
+    ".ipynb": "Kode/Python",
+    ".ps1": "Kode/Skrip",
+    ".bat": "Kode/Skrip",
+    ".cmd": "Kode/Skrip",
+    ".sh": "Kode/Skrip",
+    ".java": "Kode",
+    ".yaml": "Kode",
+    ".yml": "Kode",
+    ".env": "Kode",
+    ".gitignore": "Kode",
+    ".sql": "Data/Database",
+    ".db": "Data/Database",
+    ".sqlite": "Data/Database",
+    ".sqlite3": "Data/Database",
+    ".bak": "Data/Database",
+    ".backup": "Data/Database",
+    ".json": "Data/JSON dan XML",
+    ".xml": "Data/JSON dan XML",
+    ".sav": "Data/Dataset",
+    ".pkl": "Data/Dataset",
+    ".parquet": "Data/Dataset",
+    ".arff": "Data/Dataset"
   }
 }

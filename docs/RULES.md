@@ -10,7 +10,7 @@ Example:
 
 ```json
 {
-  "folder": "Magang Kerja/CV Resume",
+  "folder": "Kerja/CV",
   "keywords": ["cv", "resume"]
 }
 ```
@@ -18,7 +18,7 @@ Example:
 A file named `Arya_CV_Frontend.pdf` will go to:
 
 ```txt
-Magang Kerja/CV Resume
+Kerja/CV
 ```
 
 Keywords match whole words, not parts of words: `intern` matches `Intern_Handbook.pdf`
@@ -52,12 +52,14 @@ Dokumen/PDF
 The longest extension wins, so `.tar.gz` is checked before `.gz`. Files without a usable
 extension are recognised by their first bytes (PDF, images, Office, archives, and others).
 
+Folders are created when the first file needs them.
+
 ## 3. Fallback Folder
 
 If nothing matches, the file goes to:
 
 ```txt
-Lainnya/Belum Terkategori
+Lainnya
 ```
 
 ## 4. Multiple Watched Folders
@@ -77,7 +79,7 @@ Loose files directly inside these folders are sorted into their subfolders too. 
 download manager's categories at them, e.g. Programs to `Installer`:
 
 ```json
-"inbox_folders": ["Archive ZIP RAR", "Audio", "Dokumen", "Installer", "Video"]
+"inbox_folders": ["Arsip", "Audio", "Dokumen", "Installer", "Video"]
 ```
 
 A file in an inbox folder stays where it is when no rule matches.
