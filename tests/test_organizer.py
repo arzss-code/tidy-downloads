@@ -1,3 +1,4 @@
+import os
 import tempfile
 import unittest
 from unittest.mock import patch
@@ -15,27 +16,23 @@ from organizer import (  # noqa: E402
     load_config,
     organize_existing,
     organize_new_files,
+    watch_paths,
 )
 
 
 def make_test_config() -> OrganizerConfig:
     return OrganizerConfig(
-        folders=[
-            "Dokumen/PDF",
-            "Magang Kerja/CV Resume",
-            "Lainnya/Belum Terkategori",
-        ],
         extension_rules={
             ".pdf": "Dokumen/PDF",
-            ".txt": "Dokumen/Text CSV",
+            ".txt": "Dokumen/Teks dan CSV",
         },
         keyword_rules=[
             {
-                "folder": "Magang Kerja/CV Resume",
+                "folder": "Kerja/CV",
                 "keywords": ["cv", "resume"],
             }
         ],
-        fallback_folder="Lainnya/Belum Terkategori",
+        fallback_folder="Lainnya",
         log_file="Lainnya/organizer-log.txt",
         watch_paths=[],
     )
@@ -48,7 +45,7 @@ class TestOrganizer(unittest.TestCase):
 
         self.assertEqual(
             get_target_folder(file_path, config),
-            "Magang Kerja/CV Resume",
+            "Kerja/CV",
         )
 
     def test_extension_rule(self):
@@ -66,7 +63,7 @@ class TestOrganizer(unittest.TestCase):
 
         self.assertEqual(
             get_target_folder(file_path, config),
-            "Lainnya/Belum Terkategori",
+            "Lainnya",
         )
 
     def test_unique_destination(self):
@@ -106,38 +103,47 @@ class TestBundledRules(unittest.TestCase):
                 self.assertEqual(get_target_folder(Path(name), self.config), expected)
 
     def test_keywords_match_whole_words_only(self):
-        self.assert_folder("Project/Web", "Internal System - Home.mhtml")
+        self.assert_folder("Kode/Web", "Internal System - Home.mhtml")
         self.assert_folder("Dokumen/PDF", "Internal System - Home.pdf")
         self.assert_folder("Dokumen/Excel", "Daftar Kebutuhan Material (BOM) (mrp.bom).xlsx")
-        self.assert_folder("Dokumen/Excel", "Testing Report Settings Module.xlsx")
+        self.assert_folder("Dokumen/Excel", "Laporan Final Module.xlsx")
 
     def test_keywords_respect_file_type(self):
-        self.assert_folder("Audio/Music", "Beneath_the_Paper_Runes.mp3")
-        self.assert_folder("Installer/Windows EXE MSI", "L120_x64_260UsHomeExportAsiaML.exe")
+        self.assert_folder("Audio/Musik", "Beneath_the_Paper_Runes.mp3")
+        self.assert_folder("Installer/Windows", "L120_x64_260UsHomeExportAsiaML.exe")
         self.assert_folder("Dokumen/Excel", "users_import_template (1).xlsx", "laporan_peserta.xlsx.xlsx")
 
     def test_exclude_keeps_company_cv_out_of_resume(self):
-        self.assert_folder("Kuliah/Laporan", "Laporan_Dana_CV Contoh Sejahtera_2026-01-01.pdf")
+        self.assert_folder("Dokumen/PDF", "Laporan_Dana_CV Contoh Sejahtera_2026-01-01.pdf")
 
     def test_real_keyword_matches_still_work(self):
-        self.assert_folder("Magang Kerja/CV Resume", "CV_Nama_Lengkap (1).pdf", "CV2026.pdf", "MyResume.docx")
+        self.assert_folder("Kerja/CV", "CV_Nama_Lengkap (1).pdf", "CV2026.pdf", "MyResume.docx")
         self.assert_folder("Kuliah/Laporan", "LaporanAkhir.docx", "Laporan Magang.pdf")
-        self.assert_folder("Magang Kerja/Dokumen Pendukung", "PEDOMAN PKL, KKL, MAGANG.pdf")
+        self.assert_folder("Kerja/Magang", "PEDOMAN PKL, KKL, MAGANG.pdf")
         self.assert_folder("Kuliah/Presentasi", "slide6_profiling.pptx", "slides.pdf")
         self.assert_folder("Gambar/Screenshot", "Screenshot_20260924-144710.jpg")
-        self.assert_folder("Data Backup/Backup Export", "export_users_1785383489859.xlsx", "backup.sql")
+        self.assert_folder("Data/Ekspor", "export_users_1785383489859.xlsx")
+        self.assert_folder("Data/Database", "backup.sql")
+
+    def test_screen_recordings(self):
+        self.assert_folder("Video/Rekaman Layar", "Screencast_20260101.mp4", "2026-01-01 08-00-00.mkv")
+        self.assert_folder("Video", "01-02-2026 Demo.mp4")
 
     def test_repository_archives(self):
-        self.assert_folder("Project/Git GitHub", "portfolio-main.zip", "harbor-main (2).zip")
+        self.assert_folder("Kode/Repo GitHub", "portfolio-main.zip", "harbor-main (2).zip")
 
     def test_dotfiles_and_compound_extensions(self):
-        self.assert_folder("Project/Git GitHub", ".gitignore")
-        self.assert_folder("Project/Laravel", "home.blade.php")
-        self.assert_folder("Archive ZIP RAR/TAR GZ", "kit.tar.gz", "workspace.tgz")
+        self.assert_folder("Kode", ".gitignore")
+        self.assert_folder("Kode/Web", "home.blade.php")
+        self.assert_folder("Arsip", "kit.tar.gz", "workspace.tgz")
 
-    def test_rule_folders_are_declared(self):
+    def test_qa_documents(self):
+        self.assert_folder("Kerja/QA", "01 Test Case (3).xlsx", "Testing Report Settings Module.xlsx", "UAT Report.pdf")
+
+    def test_inbox_folders_are_rule_targets(self):
         used = {rule["folder"] for rule in self.config.keyword_rules} | set(self.config.extension_rules.values())
-        self.assertEqual(used - set(self.config.folders), set())
+        parents = {folder.split("/")[0] for folder in used}
+        self.assertEqual(set(self.config.inbox_folders) - parents, set())
 
     def test_unknown_type_group_is_rejected(self):
         with tempfile.TemporaryDirectory() as temp_dir:
@@ -180,7 +186,8 @@ class TestFileHandling(unittest.TestCase):
         self.add("Installer/setup.exe")
         unknown = self.add("Dokumen/unknown.xyz")
         self.assertEqual(organize_existing(self.base, self.config), 1)
-        self.assertTrue((self.base / "Installer/Windows EXE MSI/setup.exe").exists())
+        self.assertFalse((self.base / "Kuliah").exists(), "folders are created only when needed")
+        self.assertTrue((self.base / "Installer/Windows/setup.exe").exists())
         self.assertTrue(unknown.exists())
 
     def test_dry_run_changes_nothing(self):
@@ -204,6 +211,30 @@ class TestFileHandling(unittest.TestCase):
         with patch("organizer.is_file_ready", side_effect=[False, True]):
             self.assertEqual(organize_new_files(self.base, self.config, seen), [])
         self.assertEqual(len(organize_new_files(self.base, self.config, seen)), 1)
+
+    @unittest.skipUnless(os.name == "nt", "file locking is Windows behaviour")
+    def test_open_file_is_left_alone_until_it_is_closed(self):
+        path = self.add("book.pdf")
+        seen: set[Path] = set()
+        with path.open("rb"):
+            self.assertEqual(organize_new_files(self.base, self.config, seen), [])
+            self.assertFalse((self.base / "Dokumen/PDF/book.pdf").exists(), "no duplicate copy")
+        self.assertEqual(organize_new_files(self.base, self.config, seen), [path])
+
+    def test_files_already_in_place_are_not_waited_for(self):
+        path = self.add("Arsip/old.zip")
+        seen: set[Path] = set()
+        with patch("organizer.is_file_ready") as ready:
+            self.assertEqual(organize_new_files(self.base, self.config, seen), [])
+        ready.assert_not_called()
+        self.assertEqual(seen, {path})
+
+    def test_watch_survives_a_folder_error(self):
+        polls = [PermissionError("denied"), []]
+        with patch("organizer.organize_new_files", side_effect=polls) as poll:
+            with patch("organizer.time.sleep", side_effect=[None, KeyboardInterrupt]):
+                watch_paths([self.base], self.config)
+        self.assertEqual(poll.call_count, 2)
 
 
 if __name__ == "__main__":

@@ -27,17 +27,17 @@ Example output structure:
 
 ```txt
 Downloads
-├── Kuliah
-├── Project
-├── Magang Kerja
-├── Design
-├── Dokumen
-├── Gambar
-├── Video
-├── Audio
-├── Installer
-├── Archive ZIP RAR
-├── Data Backup
+├── Arsip
+├── Audio        (Musik, Rekaman, Efek Suara)
+├── Data         (Ekspor, Database, Dataset, JSON dan XML)
+├── Desain       (Logo, Ikon, Font, Figma, ...)
+├── Dokumen      (PDF, Word, Excel, PowerPoint, ...)
+├── Gambar       (Foto, Screenshot, PNG, JPG, ...)
+├── Installer    (Windows, Android, Driver, ISO)
+├── Kerja        (CV, Lowongan, Magang, QA, ...)
+├── Kode         (Web, Python, Skrip, Repo GitHub, ...)
+├── Kuliah       (Tugas, Materi, Laporan, ...)
+├── Video        (Rekaman Layar, Proyek Edit)
 └── Lainnya
 ```
 
@@ -140,7 +140,7 @@ Run watch mode directly:
 scripts/run_watch_windows.bat
 ```
 
-Install startup shortcut:
+Install startup shortcut (runs in the background without a window, checks every 10 seconds):
 
 ```txt
 scripts/install_startup_windows.bat
@@ -192,7 +192,7 @@ Example keyword rule:
 
 ```json
 {
-  "folder": "Magang Kerja/CV Resume",
+  "folder": "Kerja/CV",
   "keywords": ["cv", "resume"]
 }
 ```
